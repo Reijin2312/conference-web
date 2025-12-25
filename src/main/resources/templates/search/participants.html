@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Поиск участников')}"></head>
+<body>
+<div th:replace="~{fragments/common :: nav}"></div>
+
+<main class="container mt-4 page-animate">
+    <h1 class="h4 mb-3">Поиск участников</h1>
+
+    <div class="card page-card mb-4">
+        <div class="card-body">
+            <form method="get" th:action="@{/search}" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Имя или электронная почта</label>
+                    <input class="form-control" name="keyword" th:value="${keyword}" placeholder="Иванов"/>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Название мероприятия</label>
+                    <input class="form-control" name="eventName" th:value="${eventName}" placeholder="Городская конференция"/>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Место проведения</label>
+                    <input class="form-control" name="location" th:value="${location}" placeholder="Москва"/>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Роль</label>
+                    <select class="form-select" name="role">
+                        <option value="">Любая</option>
+                        <option th:each="r : ${roles}" th:value="${r}" th:text="${roleLabels[r.name()] ?: r.name()}" th:selected="${role} == r"></option>
+                    </select>
+                </div>
+                <div class="col-md-1 d-flex align-items-end">
+                    <button class="btn btn-primary w-100" type="submit">Найти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div th:if="${rows != null}">
+        <div class="card page-card">
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                    <tr>
+                        <th>Код участника</th>
+                        <th>ФИО</th>
+                        <th>Почта</th>
+                        <th>Роль</th>
+                        <th>Код мероприятия</th>
+                        <th>Мероприятие</th>
+                        <th>Место</th>
+                        <th>Дата</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="r : ${rows}">
+                        <td th:text="${r.participantId}"></td>
+                        <td th:text="${r.fullName}"></td>
+                        <td th:text="${r.email}"></td>
+                        <td th:text="${r.role == null ? '' : (roleLabels[r.role.name()] ?: r.role)}"></td>
+                        <td th:text="${r.eventId}"></td>
+                        <td th:text="${r.eventName}"></td>
+                        <td th:text="${r.location}"></td>
+                        <td th:text="${r.eventDate}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(rows)}">
+                        <td colspan="8" class="text-center small-muted">По запросу ничего не найдено.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script th:replace="~{fragments/common :: bootstrap-js}"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Регистрация участников мероприятий')}"></head>
+<body>
+<div th:replace="~{fragments/common :: nav}"></div>
+
+<main class="container mt-4">
+    <section class="hero-card">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+                <div class="eyebrow">Регистрация и учет</div>
+                <h1 class="hero-title">Система регистрации участников мероприятий</h1>
+                <p class="hero-subtitle">
+                    Единый каталог мероприятий и участников с распределением ролей и контактов.
+                    Все основные операции — создание, регистрация и поиск — в одном интерфейсе.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary" th:href="@{/events}">Перейти к мероприятиям</a>
+                    <a class="btn btn-outline-secondary" th:href="@{/participants}">Список участников</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="info-panel">
+                    <h2 class="h5 mb-3">Основные возможности</h2>
+                    <ul class="check-list">
+                        <li>Создавать мероприятия, задавать дату и место.</li>
+                        <li>Регистрировать участников и назначать роли.</li>
+                        <li>Находить записи по имени, мероприятию или месту.</li>
+                    </ul>
+                    <div class="info-note">Рекомендуемый порядок: сначала создайте мероприятие, затем добавляйте участников.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row g-3 mt-3">
+        <div class="col-md-4">
+            <div class="card feature-card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Мероприятия</h2>
+                    <p class="small-muted">Перечень мероприятий с датой и местом проведения.</p>
+                    <a class="btn btn-primary" th:href="@{/events}">Открыть список</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Участники</h2>
+                    <p class="small-muted">Список участников, ролей и типов билетов.</p>
+                    <a class="btn btn-primary" th:href="@{/participants}">Открыть список</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Поиск</h2>
+                    <p class="small-muted">Фильтрация по имени, мероприятию, месту и роли.</p>
+                    <a class="btn btn-primary" th:href="@{/search}">Открыть поиск</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/common :: bootstrap-js}"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Ошибка')}"></head>
+<body>
+<div th:replace="~{fragments/common :: nav}"></div>
+
+<main class="container mt-4 page-animate">
+    <div class="alert alert-danger">
+        <div class="h5 mb-1">Что-то пошло не так</div>
+        <div th:if="${status != null}" class="small-muted" th:text="|Код ошибки: ${status}|"></div>
+        <div class="mt-2" th:text="${message}"></div>
+    </div>
+    <a class="btn btn-outline-secondary" th:href="@{/}">На главную</a>
+</main>
+
+<script th:replace="~{fragments/common :: bootstrap-js}"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head(${mode} == 'create' ? 'Новый участник' : 'Редактирование участника')}"></head>
+<body>
+<div th:replace="~{fragments/common :: nav}"></div>
+
+<main class="container mt-4 page-animate" th:with="isCreate=${mode}=='create'">
+    <h1 class="h4 mb-3" th:text="${isCreate} ? 'Создание участника' : 'Редактирование участника'">Участник</h1>
+
+    <div class="card page-card">
+        <div class="card-body">
+            <form th:action="${isCreate} ? @{/participants} : @{/participants/{id}(id=${participantForm.participantId})}" method="post" th:object="${participantForm}">
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Код участника</label>
+                        <input class="form-control" th:field="*{participantId}" th:readonly="${!isCreate}" placeholder="У-001"/>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('participantId')}" th:errors="*{participantId}"></div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="form-label">ФИО</label>
+                        <input class="form-control" th:field="*{fullName}" placeholder="Иванов Иван Иванович"/>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Мероприятие</label>
+                        <select class="form-select" th:field="*{eventId}">
+                            <option value="">Выберите мероприятие</option>
+                            <option th:each="e : ${events}" th:value="${e.eventId}" th:text="${e.name == null ? e.eventId : e.eventId + ' - ' + e.name}"></option>
+                        </select>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('eventId')}" th:errors="*{eventId}"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Роль</label>
+                        <select class="form-select" th:field="*{role}">
+                            <option th:each="r : ${roles}" th:value="${r}" th:text="${roleLabels[r.name()] ?: r.name()}"></option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Дата регистрации</label>
+                        <input class="form-control" type="date" th:field="*{registrationDate}"/>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Электронная почта</label>
+                        <input class="form-control" th:field="*{email}" placeholder="ivanov@example.com"/>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Тип билета</label>
+                        <select class="form-select" th:field="*{ticketType}">
+                            <option value="">Не выбран</option>
+                            <option th:each="t : ${ticketTypes}" th:value="${t}" th:text="${ticketLabels[t.name()] ?: t.name()}"></option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Интересы (через запятую)</label>
+                        <input class="form-control" th:field="*{interestsCsv}" placeholder="аналитика, дизайн, управление проектами"/>
+                    </div>
+
+                    <div class="col-md-12">
+                        <hr/>
+                        <div class="small-muted">
+                            Для докладчиков заполните тему и длительность доклада.
+                            Для волонтеров укажите задачи и время смены.
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="form-label">Тема доклада</label>
+                        <input class="form-control" th:field="*{topic}" placeholder="Повышение качества сервиса"/>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Длительность доклада (мин.)</label>
+                        <input class="form-control" type="number" min="0" th:field="*{presentationDurationMin}"/>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Организация</label>
+                        <input class="form-control" th:field="*{organization}" placeholder="ООО Пример"/>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Время смены</label>
+                        <input class="form-control" th:field="*{shiftTime}" placeholder="09:00-13:00"/>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Задачи волонтера (через запятую)</label>
+                        <input class="form-control" th:field="*{assignedTasksCsv}" placeholder="регистрация гостей, сопровождение секций"/>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button class="btn btn-primary" type="submit" th:text="${isCreate} ? 'Создать' : 'Сохранить изменения'"></button>
+                    <a class="btn btn-outline-secondary" th:href="@{/participants}">Отмена</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/common :: bootstrap-js}"></script>
+</body>
+</html>

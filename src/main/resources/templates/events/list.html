@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Мероприятия')}"></head>
+<body>
+<div th:replace="~{fragments/common :: nav}"></div>
+
+<main class="container mt-4 page-animate">
+    <div class="page-header">
+        <h1 class="h4 m-0">Мероприятия</h1>
+        <a class="btn btn-success" th:href="@{/events/new}">+ Добавить мероприятие</a>
+    </div>
+
+    <div class="card page-card">
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                <tr>
+                    <th>Код</th>
+                    <th>Название</th>
+                    <th>Дата</th>
+                    <th>Место проведения</th>
+                    <th class="table-actions">Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${events}">
+                    <td th:text="${e.eventId}"></td>
+                    <td th:text="${e.name}"></td>
+                    <td th:text="${e.eventDate}"></td>
+                    <td th:text="${e.location}"></td>
+                    <td class="table-actions">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/events/{id}/participants(id=${e.eventId})}">Участники</a>
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/events/{id}/edit(id=${e.eventId})}">Редактировать</a>
+                        <form th:action="@{/events/{id}/delete(id=${e.eventId})}" method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('Удалить мероприятие?')">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(events)}">
+                    <td colspan="5" class="text-center small-muted">Список мероприятий пока пуст.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/common :: bootstrap-js}"></script>
+</body>
+</html>

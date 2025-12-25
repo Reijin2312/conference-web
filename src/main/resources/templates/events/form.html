@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head(${mode} == 'create' ? 'Новое мероприятие' : 'Редактирование мероприятия')}"></head>
+<body>
+<div th:replace="~{fragments/common :: nav}"></div>
+
+<main class="container mt-4 page-animate" th:with="isCreate=${mode}=='create'">
+    <h1 class="h4 mb-3" th:text="${isCreate} ? 'Создание мероприятия' : 'Редактирование мероприятия'">Мероприятие</h1>
+
+    <div class="card page-card">
+        <div class="card-body">
+            <form th:action="${isCreate} ? @{/events} : @{/events/{id}(id=${eventForm.eventId})}" method="post" th:object="${eventForm}">
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Код мероприятия</label>
+                        <input class="form-control" th:field="*{eventId}" th:readonly="${!isCreate}" placeholder="М-001"/>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('eventId')}" th:errors="*{eventId}"></div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="form-label">Название</label>
+                        <input class="form-control" th:field="*{name}" placeholder="Городская конференция"/>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Дата проведения</label>
+                        <input class="form-control" type="date" th:field="*{eventDate}"/>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="form-label">Место проведения</label>
+                        <input class="form-control" th:field="*{location}" placeholder="Москва"/>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button class="btn btn-primary" type="submit" th:text="${isCreate} ? 'Создать' : 'Сохранить изменения'"></button>
+                    <a class="btn btn-outline-secondary" th:href="@{/events}">Отмена</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/common :: bootstrap-js}"></script>
+</body>
+</html>
